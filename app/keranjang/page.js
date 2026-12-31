@@ -24,6 +24,8 @@ export default function Keranjang() {
   const save = (next) => { set(next); setDisc(0); setCart(next.map(({ id, qty }) => ({ id, qty }))); };
   const sub = items.reduce((n, i) => n + (i.discount_price || i.price) * i.qty, 0);
 
+  const ubah = (id, qty) => save(items.map((x) => (x.id === id ? { ...x, qty } : x)));
+
   async function voucher() {
     const { data, error } = await db.rpc('voucher_discount', { p_code: code, p_subtotal: sub });
     if (error) { setDisc(0); return toast(error.message, false); }
@@ -60,8 +62,9 @@ export default function Keranjang() {
           <b>{i.name}</b>
           <p className="price">{rp(i.discount_price || i.price)}</p>
           <div className="row">
-            <input type="number" min="1" max={i.stock} value={i.qty} style={{ width: 90 }}
-              onChange={(e) => save(items.map((x) => x.id === i.id ? { ...x, qty: Math.max(1, Math.min(Number(e.target.value) || 1, x.stock, 100)) } : x))} />
+            <button className="step" aria-label="Kurangi" disabled={i.qty <= 1} onClick={() => ubah(i.id, i.qty - 1)}>−</button>
+            <b className="qty">{i.qty}</b>
+            <button className="step" aria-label="Tambah" disabled={i.qty >= Math.min(i.stock, 100)} onClick={() => ubah(i.id, i.qty + 1)}>+</button>
             <button className="btn ghost" onClick={() => save(items.filter((x) => x.id !== i.id))}>Hapus</button>
           </div>
         </div>
@@ -71,10 +74,11 @@ export default function Keranjang() {
         <button className="btn ghost" onClick={voucher} disabled={!code}>Pakai</button>
       </div>
       <textarea placeholder="Catatan (ID game, server, email tujuan). Jangan tulis password." maxLength="300" value={note} onChange={(e) => setNote(e.target.value)} />
-      <div className="box">
-        <p>Subtotal: {rp(sub)}</p>
-        <p>Diskon: {rp(disc)}</p>
-        <p className="price">Total: {rp(sub - disc)}</p>
+      <div className="paybar">
+        <div>
+          <p className="muted">Subtotal {rp(sub)}{disc > 0 && ` · Diskon ${rp(disc)}`}</p>
+          <p className="price">Total: {rp(sub - disc)}</p>
+        </div>
         <button className="btn" onClick={checkout} disabled={busy}>{busy ? 'Memproses...' : 'Checkout'}</button>
       </div>
     </div>
