@@ -33,6 +33,8 @@ footer{padding:24px 16px;border-top:1px solid #2dff8844;text-align:center}footer
 .spin{width:36px;height:36px;margin:60px auto;border:4px solid #2dff8833;border-top-color:var(--g);border-radius:50%;animation:r .8s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
 footer{padding-bottom:90px}
+.detail{position:relative}.detail:hover{transform:none}
+.tutup{position:absolute;top:18px;right:18px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--g);background:#000c;color:var(--g);font-size:20px;cursor:pointer}
 .fab{position:fixed;right:16px;bottom:16px;z-index:8;background:var(--g);color:#021;font-weight:800;border-radius:99px;padding:14px 18px;box-shadow:0 0 18px #2dff8888}
 .fab b{background:#021;color:var(--g);border-radius:99px;padding:2px 9px;margin-left:6px}
 .step{width:44px;height:44px;border-radius:10px;border:1px solid var(--g);background:none;color:var(--g);font-size:22px;cursor:pointer}
